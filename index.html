@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Queenie App</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#111827">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Queenie App</h1>
+    <button id="installBtn" hidden>Install App</button>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Notes</h2>
+      <form id="noteForm">
+        <input id="noteInput" type="text" placeholder="Write a note…" required>
+        <button type="submit">Add</button>
+      </form>
+      <ul id="noteList"></ul>
+      <div class="hint">Everything saves offline. No cloud required.</div>
+    </section>
+    <section class="card">
+      <h2>Settings</h2>
+      <label class="row">
+        <span>Enable dark mode</span>
+        <input type="checkbox" id="darkToggle">
+      </label>
+      <button id="exportBtn">Export Data</button>
+      <input id="importFile" type="file" accept="application/json" hidden>
+      <button id="importBtn">Import Data</button>
+    </section>
+  </main>
+  <footer>
+    <small>v0.1 — Local-first PWA scaffold. Built for you. 🖤</small>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
